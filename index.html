@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Software Engineering Interview Prep Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0f1117;
+    --surface: #181b24;
+    --surface-2: #1f2330;
+    --border: #2a2e3b;
+    --text: #e2e4ea;
+    --text-muted: #8b8fa3;
+    --accent: #60a5fa;
+    --accent-dim: rgba(96,165,250,0.12);
+    --green: #6ee7b7;
+    --green-dim: rgba(110,231,183,0.1);
+    --orange: #fbbf24;
+    --orange-dim: rgba(251,191,36,0.1);
+    --pink: #f472b6;
+    --pink-dim: rgba(244,114,182,0.1);
+    --red: #f87171;
+    --code-bg: #12141c;
+    --radius: 10px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .container { max-width: 900px; margin: 0 auto; padding: 24px 20px 80px; }
+
+  header {
+    text-align: center;
+    padding: 56px 0 48px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 48px;
+  }
+  header .badge {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: var(--accent-dim);
+    border: 1px solid rgba(96,165,250,0.2);
+    padding: 5px 14px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+  }
+  header h1 {
+    font-family: 'Source Serif 4', serif;
+    font-size: 2.6em;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    line-height: 1.2;
+    margin-bottom: 12px;
+  }
+  header p { color: var(--text-muted); font-size: 1.05em; max-width: 600px; margin: 0 auto; }
+
+  /* Navigation Tabs */
+  .tab-nav {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 6px;
+    margin-bottom: 40px;
+    position: sticky;
+    top: 12px;
+    z-index: 100;
+    backdrop-filter: blur(12px);
+  }
+  .tab-btn {
+    flex: 1;
+    min-width: 140px;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--text-muted);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .tab-btn:hover { background: var(--surface-2); color: var(--text); }
+  .tab-btn.active { background: var(--accent-dim); color: var(--accent); border: 1px solid rgba(96,165,250,0.25); }
+
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+
+  /* Section Headings */
+  .section-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--accent);
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+  }
+  .section-title {
+    font-family: 'Source Serif 4', serif;
+    font-size: 1.8em;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .section-desc { color: var(--text-muted); margin-bottom: 36px; font-size: 0.95em; }
+
+  /* Question Cards */
+  .q-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 28px;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .q-card:hover { border-color: rgba(96,165,250,0.3); }
+
+  .q-header {
+    padding: 20px 24px;
+    cursor: pointer;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    user-select: none;
+  }
+  .q-header:hover { background: var(--surface-2); }
+
+  .q-icon {
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    margin-top: 2px;
+  }
+  .q-icon.dsa { background: var(--accent-dim); color: var(--accent); }
+  .q-icon.infra { background: var(--green-dim); color: var(--green); }
+  .q-icon.design { background: var(--orange-dim); color: var(--orange); }
+  .q-icon.behavioral { background: var(--pink-dim); color: var(--pink); }
+
+  .q-title-wrap { flex: 1; }
+  .q-title { font-weight: 600; font-size: 0.98em; line-height: 1.5; }
+  .q-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+  .q-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    background: var(--surface-2);
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+  }
+
+  .q-chevron {
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+    transition: transform 0.25s;
+    font-size: 18px;
+    margin-top: 4px;
+  }
+  .q-card.open .q-chevron { transform: rotate(180deg); }
+
+  .q-body {
+    display: none;
+    padding: 0 24px 24px;
+    border-top: 1px solid var(--border);
+  }
+  .q-card.open .q-body { display: block; }
+
+  /* Content Elements */
+  h4 {
+    font-size: 0.85em;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin: 24px 0 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  h4 .dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+  h4.strategy .dot { background: var(--accent); }
+  h4.example .dot { background: var(--green); }
+  h4.pitfall .dot { background: var(--red); }
+  h4.tip .dot { background: var(--orange); }
+
+  .answer-text { color: var(--text-muted); font-size: 0.92em; line-height: 1.8; }
+  .answer-text strong { color: var(--text); font-weight: 600; }
+
+  pre {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px 18px;
+    margin: 12px 0;
+    overflow-x: auto;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12.5px;
+    line-height: 1.7;
+    color: #c9d1d9;
+  }
+  pre .kw { color: #ff7b72; }
+  pre .fn { color: #d2a8ff; }
+  pre .str { color: #a5d6ff; }
+  pre .cmt { color: #5a6070; font-style: italic; }
+  pre .type { color: #79c0ff; }
+  pre .num { color: #ffa657; }
+
+  .callout {
+    border-left: 3px solid;
+    padding: 14px 18px;
+    border-radius: 0 8px 8px 0;
+    margin: 14px 0;
+    font-size: 0.9em;
+    line-height: 1.7;
+  }
+  .callout.good { border-color: var(--green); background: var(--green-dim); }
+  .callout.warn { border-color: var(--orange); background: var(--orange-dim); }
+  .callout.bad { border-color: var(--red); background: rgba(248,113,113,0.08); }
+
+  .step-list { list-style: none; padding: 0; margin: 12px 0; }
+  .step-list li {
+    padding: 8px 0 8px 32px;
+    position: relative;
+    font-size: 0.92em;
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
+  .step-list li strong { color: var(--text); }
+  .step-list li::before {
+    content: attr(data-step);
+    position: absolute;
+    left: 0;
+    top: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--accent);
+    background: var(--accent-dim);
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  footer {
+    text-align: center;
+    padding: 40px 0 0;
+    border-top: 1px solid var(--border);
+    margin-top: 48px;
+    color: var(--text-muted);
+    font-size: 0.85em;
+  }
+
+  @media (max-width: 640px) {
+    header h1 { font-size: 1.8em; }
+    .tab-btn { min-width: 100px; font-size: 12px; padding: 8px 10px; }
+    .q-header { padding: 16px; }
+    .q-body { padding: 0 16px 20px; }
+    pre { font-size: 11px; padding: 12px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <div class="badge">Interview Preparation</div>
+  <h1>Software Engineering<br>Interview Guide</h1>
+  <p>Detailed answer strategies, example responses, and code walkthroughs for every question in the bank.</p>
+</header>
+
+<div class="tab-nav" id="tabNav">
+  <button class="tab-btn active" data-tab="tab1">DSA &amp; Core</button>
+  <button class="tab-btn" data-tab="tab2">Infra &amp; DevOps</button>
+  <button class="tab-btn" data-tab="tab3">System Design</button>
+  <button class="tab-btn" data-tab="tab4">Behavioral</button>
+</div>
+
+<!-- ============================================================ -->
+<!-- TAB 1: DSA & CORE CONCEPTS -->
+<!-- ============================================================ -->
+<div class="tab-content active" id="tab1">
+  <div class="section-num">SECTION 01</div>
+  <div class="section-title">Programming Languages &amp; Core Concepts</div>
+  <p class="section-desc">Data structures, algorithms, memory management, databases, and concurrency fundamentals.</p>
+
+  <!-- Q1: Reverse Linked List -->
+  <div class="q-card">
+    <div class="q-header" onclick="toggle(this)">
+      <div class="q-icon dsa">&#9679;</div>
+      <div class="q-title-wrap">
+        <div class="q-title">Reverse a singly-linked list on a whiteboard.</div>
+        <div class="q-tags"><span class="q-tag">DSA</span><span class="q-tag">Linked Lists</span><span class="q-tag">O(N)</span></div>
+      </div>
+      <div class="q-chevron">&#8964;</div>
+    </div>
+    <div class="q-body">
+      <h4 class="strategy"><span class="dot"></span>Answer Strategy</h4>
+      <div class="answer-text">
+        Interviewers want to see <strong>three things</strong>: (1) you can manipulate pointers cleanly, (2) you handle edge cases, and (3) you can articulate time/space complexity. Start by stating your approach aloud before writing code, then walk through a small example (e.g., 1→2→3→null).
+      </div>
+
+      <h4 class="example"><span class="dot"></span>Example Answer</h4>
+      <div class="answer-text">
+        "I'll use an iterative three-pointer technique — <strong>prev</strong>, <strong>current</strong>, and <strong>next</strong>. On each step I save the next node, reverse the pointer, then advance. This runs in O(N) time and O(1) space."
+      </div>
+<pre><span class="kw">def</span> <span class="fn">reverse_list</span>(head):
+    prev = <span class="type">None</span>
+    current = head
+
+    <span class="kw">while</span> current:
+        next_node = current.next   <span class="cmt"># save next</span>
+        current.next = prev        <span class="cmt"># reverse pointer</span>
+        prev = current             <span class="cmt"># advance prev</span>
+        current = next_node        <span class="cmt"># advance current</span>
+
+    <span class="kw">return</span> prev  <span class="cmt"># new head</span></pre>
+
+      <div class="callout good"><strong>Edge cases to mention:</strong> Empty list (head is None → return None). Single-node list (returns itself). These are handled naturally by the loop condition.</div>
+
+      <h4 class="pitfall"><span class="dot"></span>Common Pitfalls</h4>
+      <div class="answer-text">
+        Losing the reference to <strong>current.next</strong> before overwriting it. Forgetting to return <strong>prev</strong> instead of current (which will be None). Jumping straight into a recursive solution without being asked — iterative is preferred here because it's O(1) space.
+      </div>
+    </div>
+  </div>
+
+  <!-- Q2: Eliminate Duplicates -->
+  <div class="q-card">
+    <div class="q-header" onclick="toggle(this)">
+      <div class="q-icon dsa">&#9679;</div>
+      <div class="q-title-wrap">
+        <div class="q-title">Eliminate duplicates in an array with increasing degrees of complexity.</div>
+        <div class="q-tags"><span class="q-tag">DSA</span><span class="q-tag">HashSets</span><span class="q-tag">Big-O</span></div>
+      </div>
+      <div class="q-chevron">&#8964;</div>
+    </div>
+    <div class="q-body">
+      <h4 class="strategy"><span class="dot"></span>Answer Strategy</h4>
+      <div class="answer-text">
+        This is a <strong>layered question</strong> — the interviewer will keep adding constraints. Show your thought process by starting with the simplest approach, then upgrading. Ask clarifying questions: "Is the array sorted? What's the value range? Can I use extra memory?"
+      </div>
+
+      <h4 class="example"><span class="dot"></span>Example: Walk Through Each Layer</h4>
+
+      <div class="answer-text"><strong>Layer 1 — Brute force O(N²):</strong></div>
+<pre><span class="cmt"># Nested loop: for each element, check all others</span>
+<span class="kw">def</span> <span class="fn">dedup_brute</span>(arr):
+    result = []
+    <span class="kw">for</span> item <span class="kw">in</span> arr:
+        <span class="kw">if</span> item <span class="kw">not in</span> result:
+            result.append(item)
+    <span class="kw">return</span> result
+<span class="cmt"># Time: O(N²)  Space: O(N)</span></pre>
+
+      <div class="answer-text"><strong>Layer 2 — HashSet O(N):</strong></div>
+<pre><span class="kw">def</span> <span class="fn">dedup_set</span>(arr):
+    seen = <span class="type">set</span>()
+    result = []
+    <span class="kw">for</span> item <span class="kw">in</span> arr:
+        <span class="kw">if</span> item <span class="kw">not in</span> seen:
+            seen.add(item)
+            result.append(item)
+    <span class="kw">return</span> result
+<span class="cmt"># Time: O(N)  Space: O(N)</span></pre>
+
+      <div class="answer-text"><strong>Layer 3 — Memory-constrained / huge array:</strong></div>
+      <div class="answer-text">
+        "If the array is too large to fit a HashSet in memory, I'd <strong>sort in-place</strong> (O(N log N)) then do a single scan to remove adjacent duplicates — that's O(1) extra space. If the data doesn't fit in RAM at all, I'd use <strong>external sort</strong> (merge-sort chunks from disk). If the value range is bounded (e.g., integers 0–K), a <strong>counting/bitmap</strong> approach uses only K bits of memory."
+      </div>
+      <div class="callout good"><strong>Key insight to share:</strong> "The optimal approach depends on the constraints. I always want to clarify what we're optimizing for — time, space, or both — before committing."</div>
+    </div>
+  </div>
+
+  <!-- Q3: Memory / Resource Leaks -->
+  <div class="q-card">
+    <div class="q-header" onclick="toggle(this)">
+      <div class="q-icon dsa">&#9679;</div>
+      <div class="q-title-wrap">
+        <div class="q-title">How do memory leaks happen / how to troubleshoot? How do resource leaks happen / how to avoid?</div>
+        <div class="q-tags"><span class="q-tag">Go</span><span class="q-tag">Python</span><span class="q-tag">Java</span><span class="q-tag">C++</span></div>
+      </div>
+      <div class="q-chevron">&#8964;</div>
+    </div>
+    <div class="q-body">
+      <h4 class="strategy"><span class="dot"></span>Answer Strategy</h4>
+      <div class="answer-text">
+        Split your answer into two halves: <strong>managed languages</strong> (Java, Go, Python) vs. <strong>unmanaged</strong> (C, C++). Then pivot to resource leaks (file handles, sockets, DB connections) and the language-specific patterns that prevent them.
+      </div>
+
+      <h4 class="example"><span class="dot"></span>Example Answer</h4>
+      <div class="answer-text">
+        <strong>Memory leaks in managed languages</strong> happen when objects are still referenced but no longer needed. Common culprits: static collections that grow forever, listeners/callbacks that are never unregistered, and caches without eviction policies. The GC can't reclaim memory that's still reachable.<br><br>
+        <strong>In unmanaged languages</strong> like C++, leaks come from unpaired allocations — calling <code>new</code> without a matching <code>delete</code>, or losing the pointer to allocated memory.<br><br>
+        <strong>Troubleshooting tools:</strong> Java → VisualVM or Eclipse MAT heap dumps. Go → <code>pprof</code> with heap profiles. Python → <code>tracemalloc</code> or <code>objgraph</code>. C++ → Valgrind or AddressSanitizer.
+      </div>
+
+      <div class="answer-text" style="margin-top:16px;">
+        <strong>Resource leaks</strong> (file handles, sockets, DB connections) happen when code opens a resource but fails to close it — typically because an exception interrupts the normal flow before cleanup code runs.
+      </div>
+<pre><span class="cmt"># Python — context managers guarantee cleanup</span>
+<span class="kw">with</span> <span class="fn">open</span>(<span class="str">"data.csv"</span>) <span class="kw">as</span> f:
+    data = f.read()
+<span class="cmt"># File is auto-closed even if an exception occurs</span>
+
+<span class="cmt">// Go — defer ensures cleanup runs on function exit</span>
+f, err := os.<span class="fn">Open</span>(<span class="str">"data.csv"</span>)
+<span class="kw">if</span> err != <span class="type">nil</span> { <span class="kw">return</span> err }
+<span class="kw">defer</span> f.<span class="fn">Close</span>()
+
+<span class="cmt">// Java — try-with-resources auto-closes</span>
+<span class="kw">try</span> (<span class="type">var</span> conn = dataSource.<span class="fn">getConnection</span>()) {
+    <span class="cmt">// use connection</span>
+} <span class="cmt">// auto-closed here</span></pre>
+      <div class="callout warn"><strong>Interviewer tip:</strong> Mentioning specific tools (Valgrind, pprof) and language idioms (defer, with, try-with-resources) shows real production experience, not just textbook knowledge.</div>
+    </div>
+  </div>
+
+  <!-- Q4: N+1 Selects / Indexing -->
+  <div class="q-card">
+    <div class="q-header" onclick="toggle(this)">
+      <div class="q-icon dsa">&#9679;</div>
+      <div class="q-title-wrap">
+        <div class="q-title">What is the N+1 selects problem / how to avoid? What operations does an index speed up / slow down?</div>
+        <div class="q-tags"><span class="q-tag">SQL</span><span class="q-tag">Databases</span><span class="q-tag">Performance</span></div>
+      </div>
+      <div class="q-chevron">&#8964;</div>
+    </div>
+    <div class="q-body">
+      <h4 class="example"><span class="dot"></span>Example Answer — N+1</h4>
+      <div class="answer-text">
+        "The N+1 problem occurs when your code loads a parent entity, then fires <strong>one query per child</strong>. For example, loading 50 blog posts, then issuing a separate query for each post's author — that's 1 + 50 = 51 queries instead of 1 or 2."
+      </div>
+<pre><span class="cmt">-- BAD: N+1 approach (51 queries)</span>
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> posts;              <span class="cmt">-- 1 query</span>
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> authors <span class="kw">WHERE</span> id = <span class="num">1</span>; <span class="cmt">-- repeated N times</span>
+
+<span class="cmt">-- GOOD: JOIN or eager-load (1-2 queries)</span>
+<span class="kw">SELECT</span> p.*, a.name
+<span class="kw">FROM</span> posts p
+<span class="kw">JOIN</span> authors a <span class="kw">ON</span> p.author_id = a.id;</pre>
+
+      <div class="answer-text">
+        <strong>Fixes:</strong> Use JOIN FETCH (JPA/Hibernate), <code>select_related</code> / <code>prefetch_related</code> (Django), or batch the IDs into a single <code>WHERE id IN (...)</code> query.
+      </div>
+
+      <h4 class="example"><span class="dot"></span>Example Answer — Indexing</h4>
+      <div class="answer-text">
+        "An index is typically a B-Tree that lets the database skip full table scans. It <strong>speeds up</strong> reads — SELECT with WHERE, ORDER BY, and JOIN conditions. It <strong>slows down</strong> writes — every INSERT, UPDATE, and DELETE must also update the index structure. So indexing is a trade-off: faster reads at the cost of slower writes and extra storage."
+      </div>
+      <div class="callout good"><strong>Bonus points:</strong> Mention covering indexes (where the index contains all needed columns so the DB never touches the table), partial indexes, and the fact that too many indexes can make write-heavy workloads significantly slower.</div>
+    </div>
+  </div>
+
+  <!-- Q5: Deadlocks / Concurrency -->
+  <div class="q-card">
+    <div class="q-header" onclick="toggle(this)">
+      <div class="q-icon dsa">&#9679;</div>
+      <div class="q-title-wrap">
+        <div class="q-title">How do deadlocks happen / how to avoid? Difference between multi-processing, multithreading, and async.</div>
+        <div class="q-tags"><span class="q-tag">Concurrency</span><span class="q-tag">Distributed Systems</span><span class="q-tag">OS Concepts</span></div>
+      </div>
+      <div class="q-chevron">&#8964;</div>
+    </div>
+    <div class="q-body">
+      <h4 class="example"><span class="dot"></span>Example Answer — Deadlocks</h4>
+      <div class="answer-text">
+        "A deadlock requires <strong>four conditions simultaneously</strong>: (1) Mutual exclusion — at least one resource is non-shareable. (2) Hold and wait — a thread holds one resource while waiting for another. (3) No preemption — resources can't be forcibly taken. (4) Circular wait — a cycle of threads each waiting on the next."
+      </div>
+      <div class="answer-text" style="margin-top:12px;">
+        <strong>Prevention strategies:</strong>
+      </div>
+      <ul class="step-list">
+        <li data-step="1"><strong>Consistent lock ordering</strong> — always acquire locks in the same global order. If every thread locks A before B, circular wait is impossible.</li>
+        <li data-step="2"><strong>Lock timeouts</strong> — if a lock can't be acquired within N ms, release all held locks and retry (with backoff).</li>
+        <li data-step="3"><strong>Deadlock detection</strong> — databases like PostgreSQL detect cycles in their wait-for graph and abort one transaction.</li>
+      </ul>
+
+      <h4 class="example"><span class="dot"></span>Example Answer — Concurrency Models</h4>
+      <div class="answer-text">
+        Structure this as a clear comparison:
+      </div>
+<pre><span class="cmt">Model           | Memory      | Overhead | Best For</span>
+────────────────┼─────────────┼──────────┼──────────────────────
+Multi-process   | Separate    | High     | CPU-bound, isolation
+Multi-thread    | Shared      | Medium   | CPU-bound w/ shared state
+Async (event)   | Single-thr  | Low      | I/O-bound, many conns</pre>
+      <div class="answer-text" style="margin-top:12px;">
+        <strong>Multi-processing:</strong> Each process has its own memory space. Communication via IPC (pipes, shared memory). Crash isolation is great — one process dying doesn't affect others. But fork overhead is high.<br><br>
+        <strong>Multi-threading:</strong> Threads share memory within a process. You need synchronization (mutexes, semaphores) to avoid race conditions. Lower overhead than processes, but bugs like data races are subtle.<br><br>
+        <strong>Async / Event Loop:</strong> A single thread handles many tasks by yielding during I/O waits. No locking needed (since there's one thread), but CPU-heavy work blocks everything. Think Node.js, Python's asyncio, or Go's goroutines (which are async-flavored but multiplexed onto OS threads).
+      </div>
+      <div class="callout warn"><strong>Nuance to mention:</strong> Go's goroutines blur the line — they're lightweight green threads scheduled by the Go runtime onto a pool of OS threads (M:N scheduling). This gives you async-like efficiency with a synchronous coding style.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- TAB 2: INFRASTRUCTURE & DEVOPS -->
+<!-- ============================================================ -->
+<div class="tab-content" id="tab2">
+  <div class="section-num">SECTION 02</div>
+  <div class="section-title">Infrastructure &amp; Operations</div>
+  <p class="section-desc">Kubernetes troubleshooting, API exploration, and deep OS-level systems knowledge.</p>
+
+  <!-- Q6: Deployment not ready -->
+  <div class="q-card">
+    <div class="q-header" onclick="toggle(this)">
+      <div class="q-icon infra">&#9679;</div>
+      <div class="q-title-wrap">
+        <div class="q-title">What are the troubleshooting steps for a deployment not in a ready state?</div>
+        <div class="q-tags"><span class="q-tag">Kubernetes</span><span class="q-tag">DevOps</span><span class="q-tag">Troubleshooting</span></div>
+      </div>
+      <div class="q-chevron">&#8964;</div>
+    </div>
+    <div class="q-body">
+      <h4 class="strategy"><span class="dot"></span>Answer Strategy</h4>
+      <div class="answer-text">
+        Show a <strong>structured, repeatable diagnostic process</strong> — not just random guessing. Walk through it like you're actually doing it live.
+      </div>
+
+      <h4 class="example"><span class="dot"></span>Example Answer</h4>
+      <div class="answer-text">"I follow a top-down diagnostic flow:"</div>
+
+      <ul class="step-list">
+        <li data-step="1"><strong>Check pod status:</strong> <code>kubectl get pods -n &lt;namespace&gt;</code> — look for CrashLoopBackOff, ImagePullBackOff, Pending, or Error states.</li>
+        <li data-step="2"><strong>Describe the pod:</strong> <code>kubectl describe pod &lt;name&gt;</code> — the <strong>Events</strong> section at the bottom is gold. It shows scheduling failures, failed mounts, readiness probe failures, and OOMKilled signals.</li>
+        <li data-step="3"><strong>Check container logs:</strong> <code>kubectl logs &lt;pod&gt; -c &lt;container&gt; --previous</code> — the <code>--previous</code> flag shows logs from the last crashed instance.</li>
+        <li data-step="4"><strong>Review configs:</strong> Verify the Deployment YAML, ConfigMaps, and Secrets. A common mistake is a missing env variable or a Secret that doesn't exist yet.</li>
+        <li data-step="5"><strong>Check cluster-level issues:</strong> Node resources (<code>kubectl top nodes</code>), network policies blocking traffic, or PersistentVolumeClaims stuck in Pending.</li>
+      </ul>
+
+<pre><span class="cmt"># Quick diagnostic script</span>
+$ kubectl get pods -n myapp
+NAME                     READY   STATUS             RESTARTS
+myapp-6f8b9c-x2k4p      <span class="num">0/1</span>     <span class="str">CrashLoopBackOff</span>   <span class="num">5</span>
+
+$ kubectl describe pod myapp-6f8b9c-x2k4p -n myapp
+<span class="cmt">...look at Events section...</span>
+
+$ kubectl logs myapp-6f8b9c-x2k4p --previous
+<span class="str">Error: FATAL — cannot connect to database at db:5432</span>
+<span class="cmt"># Root cause: DB service not deployed yet</span></pre>
+      <div class="callout good"><strong>What makes this answer great:</strong> You're showing a systematic method, specific kubectl commands, and the ability to read Kubernetes event output — not just reciting documentation.</div>
+    </div>
+  </div>
+
+  <!-- Q7: K8s API Lookup -->
+  <div class="q-card">
+    <div class="q-header" onclick="toggle(this)">
+      <div class="q-icon infra">&#9679;</div>
+      <div class="q-title-wrap">
+        <div class="q-title">Walk me through looking up the API for an Application Object on a Kubernetes cluster.</div>
+        <div class="q-tags"><span class="q-tag">Kubernetes</span><span class="q-tag">API</span></div>
+      </div>
+      <div class="q-chevron">&#8964;</div>
+    </div>
+    <div class="q-body">
+      <h4 class="example"><span class="dot"></span>Example Answer</h4>
+<pre><span class="cmt"># Step 1: Find the resource and its API group</span>
+$ kubectl api-resources | grep -i application
+<span class="str">applications   app   argoproj.io/v1alpha1   true   Application</span>
+
+<span class="cmt"># Step 2: Explore the schema</span>
+$ kubectl explain application --api-version=argoproj.io/v1alpha1
+$ kubectl explain application.spec
+$ kubectl explain application.spec.source
+
+<span class="cmt"># Step 3: Get a live example as reference</span>
+$ kubectl get application myapp -o yaml
+
+<span class="cmt"># Step 4: For full docs, check the API group's documentation
+# or use: kubectl api-versions | grep argoproj</span></pre>
+      <div class="answer-text">
+        "I use <code>api-resources</code> to discover what's installed on the cluster (including CRDs like ArgoCD's Application), then <code>explain</code> to drill into the schema without leaving the terminal. For deep details, I cross-reference the official docs or the CRD's OpenAPI spec."
+      </div>
+    </div>
+  </div>
+
+  <!-- Q8: ./hello deep dive -->
+  <div class="q-card">
+    <div class="q-header" onclick="toggle(this)">
+      <div class="q-icon infra">&#9679;</div>
+      <div class="q-title-wrap">
+        <div class="q-title">"From the moment I type ./hello and hit enter — describe what the computer is doing."</div>
+        <div class="q-tags"><span class="q-tag">OS Internals</span><span class="q-tag">Linux</span><span class="q-tag">Systems</span></div>
+      </div>
+      <div class="q-chevron">&#8964;</div>
+    </div>
+    <div class="q-body">
+      <h4 class="strategy"><span class="dot"></span>Answer Strategy</h4>
+      <div class="answer-text">
+        This is a <strong>depth-check question</strong>. Go as deep as you can. Structure your answer in layers: Shell → Kernel → Loader → Execution → Output. The more layers you can peel back, the more impressed the interviewer will be.
+      </div>
+
+      <h4 class="example"><span class="dot"></span>Example Answer</h4>
+
+      <ul class="step-list">
+        <li data-step="1"><strong>Shell parsing:</strong> The shell (bash/zsh) reads the input, tokenizes it, sees <code>./hello</code> is a relative path (so no $PATH lookup), and checks if the file exists and has execute permission.</li>
+        <li data-step="2"><strong>Process creation:</strong> The shell calls <code>fork()</code> to create a child process — an almost-exact copy of itself. The child then calls <code>execve("./hello", ...)</code>, which replaces the child's memory image with the new program.</li>
+        <li data-step="3"><strong>Kernel &amp; loader:</strong> The kernel reads the ELF header of <code>./hello</code>, sets up a new virtual address space, maps the .text (code) and .data segments into memory pages (demand-paged — not all loaded immediately). It sets up the stack, writes argc/argv, and if dynamically linked, invokes the dynamic linker (<code>ld-linux.so</code>) to resolve shared libraries like <code>libc</code>.</li>
+        <li data-step="4"><strong>Execution:</strong> The instruction pointer is set to the program's entry point (<code>_start</code>, not <code>main</code>). The C runtime initialization code runs (sets up stdio buffers, calls constructors), then calls <code>main()</code>.</li>
+        <li data-step="5"><strong>Output:</strong> <code>printf("Hello World\n")</code> writes to a user-space buffer. When the buffer is flushed (newline triggers line-buffered flush for terminals), it invokes the <code>write()</code> system call. The kernel copies the data to the terminal's file descriptor, the terminal emulator renders it.</li>
+        <li data-step="6"><strong>Cleanup:</strong> <code>main()</code> returns, the C runtime calls <code>exit()</code>, destructors/atexit handlers run, the kernel reclaims all memory and file descriptors, and signals the parent shell (which was <code>wait()</code>-ing) with the exit status.</li>
+      </ul>
+
+      <div class="callout good"><strong>Bonus depth:</strong> Mention virtual memory / page faults (the first access to a demand-paged segment triggers a page fault, kernel loads it from disk), context switching (the scheduler may preempt your process), and the role of the MMU in translating virtual to physical addresses.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- TAB 3: SYSTEM DESIGN -->
+<!-- ============================================================ -->
+<div class="tab-content" id="tab3">
+  <div class="section-num">SECTION 03</div>
+  <div class="section-title">System Design &amp; Architecture</div>
+  <p class="section-desc">Design patterns, technical communication, and deep-dive debugging.</p>
+
+  <!-- Q9: Favorite Design Pattern -->
+  <div class="q-card">
+    <div class="q-header" onclick="toggle(this)">
+      <div class="q-icon design">&#9679;</div>
+      <div class="q-title-wrap">
+        <div class="q-title">What is your favorite software design pattern? Describe a time you've used it.</div>
+        <div class="q-tags"><span class="q-tag">Architecture</span><span class="q-tag">Design Patterns</span></div>
+      </div>
+      <div class="q-chevron">&#8964;</div>
+    </div>
+    <div class="q-body">
+      <h4 class="strategy"><span class="dot"></span>Answer Strategy</h4>
+      <div class="answer-text">
+        Pick <strong>one pattern</strong> you've actually used. Don't just define it — tell a story. The interviewer is assessing whether you understand <em>when</em> to apply a pattern and what trade-offs it introduces. Avoid picking Singleton (it's often seen as an anti-pattern).
+      </div>
+
+      <h4 class="example"><span class="dot"></span>Example Answer — Strategy Pattern</h4>
+      <div class="answer-text">
+        "My go-to is the <strong>Strategy pattern</strong>. At my last company, we had a payment processing service that needed to support Stripe, PayPal, and bank transfers. Initially, it was a giant if/else chain — every new payment method meant modifying the core processing logic, which was risky and hard to test."
+      </div>
+      <div class="answer-text" style="margin-top:12px;">
+        "I refactored it so each payment method implemented a <code>PaymentStrategy</code> interface with a single <code>charge(amount, customer)</code> method. The processing service just called <code>strategy.charge()</code> without knowing which provider it was using. Adding a new provider became a matter of writing one new class — zero changes to existing code."
+      </div>
+<pre><span class="cmt">// The strategy interface</span>
+<span class="kw">type</span> <span class="type">PaymentStrategy</span> <span class="kw">interface</span> {
+    <span class="fn">Charge</span>(amount <span class="type">float64</span>, customer <span class="type">Customer</span>) <span class="type">error</span>
+}
+
+<span class="cmt">// Concrete strategies</span>
+<span class="kw">type</span> <span class="type">StripePayment</span> <span class="kw">struct</span>{ ... }
+<span class="kw">func</span> (s *<span class="type">StripePayment</span>) <span class="fn">Charge</span>(...) <span class="type">error</span> { <span class="cmt">/* Stripe SDK */</span> }
+
+<span class="kw">type</span> <span class="type">PayPalPayment</span> <span class="kw">struct</span>{ ... }
+<span class="kw">func</span> (p *<span class="type">PayPalPayment</span>) <span class="fn">Charge</span>(...) <span class="type">error</span> { <span class="cmt">/* PayPal SDK */</span> }
+
+<span class="cmt">// Usage — the processor doesn't know or care which strategy</span>
+<span class="kw">func</span> <span class="fn">ProcessOrder</span>(strategy <span class="type">PaymentStrategy</span>, order <span class="type">Order</span>) {
+    strategy.<span class="fn">Charge</span>(order.Total, order.Customer)
+}</pre>
+      <div class="answer-text" style="margin-top:12px;">
+        <strong>Trade-offs I'd mention:</strong> "It added a layer of indirection and more files, which was slight overhead for a small team. But it paid off immediately — we went from 2-week payment integrations to 2-day ones, and our test coverage on each strategy was isolated and thorough."
+      </div>
+    </div>
+  </div>
+
+  <!-- Q10: Most interesting thing built -->
+  <div class="q-card">
+    <div class="q-header" onclick="toggle(this)">
+      <div class="q-icon design">&#9679;</div>
+      <div class="q-title-wrap">
+        <div class="q-title">Talk about the most interesting or innovative thing you've built — the problem and your solution.</div>
+        <div class="q-tags"><span class="q-tag">Architecture</span><span class="q-tag">Communication</span></div>
+      </div>
+      <div class="q-chevron">&#8964;</div>
+    </div>
+    <div class="q-body">
+      <h4 class="strategy"><span class="dot"></span>Answer Strategy</h4>
+      <div class="answer-text">
+        Use the <strong>Problem → Approach → Impact</strong> framework. Keep it focused — don't meander through the whole project history. The interviewer wants to see: (1) you can identify a meaningful problem, (2) your technical solution was thoughtful, (3) you can explain it clearly to someone unfamiliar with the codebase.
+      </div>
+
+      <h4 class="example"><span class="dot"></span>Example Structure</h4>
+      <div class="answer-text">
+        <strong>Problem (30 seconds):</strong> "Our data pipeline was processing 2M events/day but had a 4-hour lag because every event triggered a full database write. The product team needed near-real-time dashboards."<br><br>
+        <strong>Approach (90 seconds):</strong> "I designed a two-tier system: incoming events were buffered in a Kafka topic, consumed by a Go service that performed micro-batched writes (500 events per batch, or every 2 seconds — whichever came first). For the dashboard, I added a Redis-backed materialized view that was updated on each batch commit, so queries hit Redis instead of the database."<br><br>
+        <strong>Impact (30 seconds):</strong> "Lag dropped from 4 hours to under 10 seconds. Database write load dropped 85%. The pattern was adopted by two other teams for their own pipelines."
+      </div>
+      <div class="callout warn"><strong>Pitfall:</strong> Don't pick something trivial to impress. And don't over-explain — if the interviewer wants more depth, they'll ask follow-up questions. That's actually ideal; it means you've hooked them.</div>
+    </div>
+  </div>
+
+  <!-- Q11: Deep technical drill-down -->
+  <div class="q-card">
+    <div class="q-header" onclick="toggle(this)">
+      <div class="q-icon design">&#9679;</div>
+      <div class="q-title-wrap">
+        <div class="q-title">Deep drill into your last technical task + debug role-play scenario.</div>
+        <div class="q-tags"><span class="q-tag">Technical Depth</span><span class="q-tag">Debugging</span></div>
+      </div>
+      <div class="q-chevron">&#8964;</div>
+    </div>
+    <div class="q-body">
+      <h4 class="strategy"><span class="dot"></span>Answer Strategy</h4>
+      <div class="answer-text">
+        This isn't a specific question — it's a format. The interviewer will pick something from your resume and keep asking "why?" and "how?" until they hit the bottom of your knowledge. <strong>That's okay.</strong> They want to find where your depth ends; the goal is to push that boundary as deep as possible.
+      </div>
+
+      <h4 class="tip"><span class="dot"></span>How to Prepare</h4>
+      <div class="answer-text">
+        For every project on your resume, prepare answers to these drill-down layers:
+      </div>
+      <ul class="step-list">
+        <li data-step="1"><strong>What did you build?</strong> (high-level, 2 sentences)</li>
+        <li data-step="2"><strong>What alternatives did you consider?</strong> (shows judgment)</li>
+        <li data-step="3"><strong>What were the hardest trade-offs?</strong> (shows depth)</li>
+        <li data-step="4"><strong>How does the underlying technology work?</strong> (e.g., "How does Kafka guarantee ordering within a partition?")</li>
+        <li data-step="5"><strong>What would you change if you did it again?</strong> (shows growth)</li>
+      </ul>
+
+      <h4 class="example"><span class="dot"></span>Debug Scenario — How to Approach</h4>
+      <div class="answer-text">
+        When given a live debug scenario, <strong>think out loud</strong> and follow this method:
+      </div>
+      <ul class="step-list">
+        <li data-step="1"><strong>Reproduce:</strong> "First, can I reliably reproduce this? What are the exact steps / conditions?"</li>
+        <li data-step="2"><strong>Isolate:</strong> "Is it the frontend, backend, database, or network? I'll binary-search the system by checking at each boundary."</li>
+        <li data-step="3"><strong>Hypothesize:</strong> "Based on the symptoms (e.g., intermittent 500s), my top theories are: connection pool exhaustion, a race condition, or a downstream timeout."</li>
+        <li data-step="4"><strong>Validate:</strong> "I'll check logs, metrics, and traces. If I suspect the connection pool, I'll look at active connection counts over time."</li>
+        <li data-step="5"><strong>Fix &amp; prevent:</strong> "After fixing, I'd add a metric/alert for this condition so we catch it before users do next time."</li>
+      </ul>
+      <div class="callout good"><strong>Key insight:</strong> It's completely fine to say "I don't know" at some depth level. What matters is your reasoning process. Saying "I'm not sure, but I'd look it up by checking X" is far better than guessing.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- TAB 4: BEHAVIORAL -->
+<!-- ============================================================ -->
+<div class="tab-content" id="tab4">
+  <div class="section-num">SECTION 04</div>
+  <div class="section-title">Behavioral &amp; Soft Skills</div>
+  <p class="section-desc">Teamwork, conflict resolution, leadership, and developer experience.</p>
+
+  <!-- Q12: Building tools for other devs -->
+  <div class="q-card">
+    <div class="q-header" onclick="toggle(this)">
+      <div class="q-icon behavioral">&#9679;</div>
+      <div class="q-title-wrap">
+        <div class="q-title">Describe a time you built tools or code libraries to be used by other developers.</div>
+        <div class="q-tags"><span class="q-tag">Leadership</span><span class="q-tag">DX</span><span class="q-tag">Teamwork</span></div>
+      </div>
+      <div class="q-chevron">&#8964;</div>
+    </div>
+    <div class="q-body">
+      <h4 class="strategy"><span class="dot"></span>Answer Strategy</h4>
+      <div class="answer-text">
+        Focus on <strong>developer experience (DX)</strong>. Building the library is only half the story — the interviewer wants to hear how you ensured adoption: documentation, API clarity, versioning, and feedback loops.
+      </div>
+
+      <h4 class="example"><span class="dot"></span>Example Answer</h4>
+      <div class="answer-text">
+        "At [Company], every team was writing their own HTTP client wrapper with inconsistent error handling, retry logic, and logging. I built an internal <strong>Go HTTP client library</strong> that standardized all of this.<br><br>
+        <strong>Design decisions:</strong> I made the API fluent and composable — <code>client.Get(url).WithRetry(3).WithTimeout(5s).Do(ctx)</code>. Sensible defaults so you could use it with zero configuration, but everything was overridable.<br><br>
+        <strong>Adoption strategy:</strong> I wrote a README with copy-paste quickstart examples (not just API docs), created a #http-client Slack channel for support, and did a 15-minute demo at our engineering all-hands. I also versioned it with semver from day one and ran a short survey after the first month asking 'What's confusing? What's missing?'<br><br>
+        <strong>Result:</strong> 6 out of 8 backend teams adopted it within two months. Error handling across services became consistent, and our on-call team reported fewer 'mystery timeout' incidents because the library had built-in structured logging."
+      </div>
+      <div class="callout warn"><strong>What elevates this answer:</strong> The candidate talks about the <em>human</em> side of engineering — documentation, demos, feedback. Building great code that nobody adopts is a failure.</div>
+    </div>
+  </div>
+
+  <!-- Q13: Difficult personality -->
+  <div class="q-card">
+    <div class="q-header" onclick="toggle(this)">
+      <div class="q-icon behavioral">&#9679;</div>
+      <div class="q-title-wrap">
+        <div class="q-title">Have you ever encountered a personality you couldn't work with? How did you handle it?</div>
+        <div class="q-tags"><span class="q-tag">Conflict Resolution</span><span class="q-tag">Soft Skills</span></div>
+      </div>
+      <div class="q-chevron">&#8964;</div>
+    </div>
+    <div class="q-body">
+      <h4 class="strategy"><span class="dot"></span>Answer Strategy</h4>
+      <div class="answer-text">
+        This is a <strong>minefield question</strong>. The interviewer is testing emotional intelligence. Rules: (1) Never badmouth the person. (2) Focus on behaviors, not personality. (3) Show what <em>you</em> did to resolve it. (4) End with a positive outcome or lesson learned.
+      </div>
+
+      <h4 class="example"><span class="dot"></span>Example Answer</h4>
+      <div class="answer-text">
+        "On a previous project, I worked with a senior engineer who had strong opinions on architecture and would often shut down alternative proposals in code reviews and meetings. It was creating a dynamic where junior engineers stopped contributing ideas.<br><br>
+        <strong>What I did:</strong> First, I tried to understand their perspective — I scheduled a 1:1 and asked them to walk me through their reasoning. I learned they'd been burned by a poorly-designed system at a previous company and were being protective. Knowing that, I started framing my proposals differently: instead of 'I think we should do X,' I'd say 'I want to get your input — here are two approaches I'm considering, what trade-offs do you see?'<br><br>
+        <strong>Effect on the team:</strong> Over a few weeks, the dynamic shifted. They felt consulted rather than challenged, and started being more open to others' ideas. I also raised the broader concern privately with our engineering manager, not to blame anyone, but to suggest we adopt a team agreement around code review etiquette. We ended up creating a lightweight review guide that made constructive feedback a team norm.<br><br>
+        <strong>Lesson:</strong> I learned that resistance usually has a root cause — and addressing that cause is more effective than addressing the behavior directly."
+      </div>
+      <div class="callout bad"><strong>What NOT to do:</strong> "There was this one guy who was impossible to work with, he was always rude and dismissive…" — This sounds like you're blaming, not problem-solving. Even if true, reframe it around behaviors and your actions.</div>
+    </div>
+  </div>
+
+  <!-- General Behavioral Tips -->
+  <div class="q-card">
+    <div class="q-header" onclick="toggle(this)">
+      <div class="q-icon behavioral">&#9679;</div>
+      <div class="q-title-wrap">
+        <div class="q-title">General Framework: How to Answer Any Behavioral Question</div>
+        <div class="q-tags"><span class="q-tag">Framework</span><span class="q-tag">STAR Method</span></div>
+      </div>
+      <div class="q-chevron">&#8964;</div>
+    </div>
+    <div class="q-body">
+      <h4 class="example"><span class="dot"></span>The Modified STAR Method</h4>
+      <div class="answer-text">
+        Use <strong>Situation → Task → Action → Result</strong>, but weight your time: spend 20% on Situation/Task and 80% on Action/Result. Interviewers don't need a long backstory.
+      </div>
+      <ul class="step-list">
+        <li data-step="S"><strong>Situation</strong> — One sentence of context. "We were migrating from a monolith to microservices on a tight deadline."</li>
+        <li data-step="T"><strong>Task</strong> — Your specific role. "I owned the data migration strategy."</li>
+        <li data-step="A"><strong>Action</strong> — Be specific about what <em>you</em> did. Use "I" not "we." Describe your reasoning, not just the actions.</li>
+        <li data-step="R"><strong>Result</strong> — Quantify if possible. "Reduced migration errors by 90%." Also share what you learned.</li>
+      </ul>
+
+      <h4 class="tip"><span class="dot"></span>Preparation Checklist</h4>
+      <div class="answer-text">
+        Before your interview, prepare 4–5 stories from your career that can be adapted to cover these common themes:
+      </div>
+      <div class="answer-text" style="margin-top:8px;">
+        <strong>1.</strong> A time you led a technical initiative · <strong>2.</strong> A time you resolved a conflict · <strong>3.</strong> A time you failed and recovered · <strong>4.</strong> A time you mentored or upskilled someone · <strong>5.</strong> A time you had to push back on a decision
+      </div>
+      <div class="callout good"><strong>Pro tip:</strong> Most behavioral questions are variations of these five themes. If you have strong stories prepared for each, you can adapt them on the fly to almost any question.</div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  Prepared from the Interview Question Bank · Study guide with example answers, code samples, and frameworks
+</footer>
+
+</div>
+
+<script>
+  // Tab switching
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(btn.dataset.tab).classList.add('active');
+      window.scrollTo({ top: 200, behavior: 'smooth' });
+    });
+  });
+
+  // Accordion toggle
+  function toggle(header) {
+    const card = header.parentElement;
+    card.classList.toggle('open');
+  }
+
+  // Open first card in each tab by default
+  document.querySelectorAll('.tab-content').forEach(tab => {
+    const first = tab.querySelector('.q-card');
+    if (first) first.classList.add('open');
+  });
+</script>
+</body>
+</html>
